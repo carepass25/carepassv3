@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePass – Your Key to Secure Health Data</title>
+  <link rel="icon" href="IMG_20250822_103325.png.png">
+  <meta name="description" content="Secure digital health records with NFC technology for patients and healthcare providers. HIPAA compliant medical data management." />
+  <meta name="author" content="CarePass Medical" />
+  <meta name="keywords" content="digital health, medical records, NFC, healthcare, patient data, secure health, HIPAA compliant" />
+  
+  <meta property="og:title" content="CarePass – Your Key to Secure Health Data" />
+  <meta property="og:description" content="Secure digital health records with NFC technology for patients and healthcare providers" />
+  <meta property="og:type" content="website" />
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'medical-blue': {
+              DEFAULT: '#3b82f6',
+              'light': '#dbeafe',
+              'dark': '#1d4ed8'
+            },
+            'health-green': {
+              DEFAULT: '#059669',
+              'light': '#dcfce7',
+              'dark': '#047857'
+            },
+            'doctor-purple': {
+              DEFAULT: '#7c3aed',
+              'light': '#ede9fe',
+              'dark': '#5b21b6'
+            },
+            'emergency-red': {
+              DEFAULT: '#dc2626',
+              'light': '#fef2f2',
+              'dark': '#991b1b'
+            }
+          },
+          backgroundImage: {
+            'gradient-medical': 'linear-gradient(135deg, #3b82f6, #60a5fa)',
+            'gradient-health': 'linear-gradient(135deg, #059669, #34d399)',
+            'gradient-care': 'linear-gradient(135deg, #7c3aed, #a78bfa)',
+            'gradient-hero': 'linear-gradient(135deg, #3b82f6, #7c3aed)',
+            'gradient-bg': 'linear-gradient(180deg, #ffffff, #f8fafc)'
+          },
+          boxShadow: {
+            'medical': '0 10px 25px -5px rgba(59, 130, 246, 0.15)',
+            'glow': '0 0 20px rgba(96, 165, 250, 0.3)',
+            'care': '0 10px 25px -5px rgba(124, 58, 237, 0.15)',
+            'card': '0 4px 12px -2px rgba(15, 23, 42, 0.08)',
+            'emergency': '0 0 20px rgba(220, 38, 38, 0.2)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: white;
+      min-height: 100vh;
+    }
+    
+    .fade-section {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .fade-section.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .btn-medical {
+      background: linear-gradient(135deg, #3b82f6, #60a5fa);
+      transition: all 0.3s ease;
+      border-radius: 0.75rem;
+      color: white;
+      padding: 1.5rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.15);
+    }
+    .btn-medical:hover {
+      box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .btn-health {
+      background: linear-gradient(135deg, #059669, #34d399);
+      transition: all 0.3s ease;
+      border-radius: 0.75rem;
+      color: white;
+      padding: 1.5rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.15);
+    }
+    .btn-health:hover {
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .btn-care {
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+      transition: all 0.3s ease;
+      border-radius: 0.75rem;
+      color: white;
+      padding: 1.5rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.15);
+    }
+    .btn-care:hover {
+      box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .btn-nfc {
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+      transition: all 0.3s ease;
+      color: white;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      min-width: 4rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .btn-nfc:hover {
+      box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+      transform: translateY(-1px);
+    }
+    
+    .medical-card {
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    
+    .emergency-section {
+      background: linear-gradient(135deg, #fef2f2, #fce7e7);
+      border: 2px solid rgba(220, 38, 38, 0.2);
+      border-radius: 0.75rem;
+    }
+    
+    .input-field {
+      width: 100%;
+      border: 2px solid #e5e7eb;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      background: white;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    
+    .select-field {
+      width: 100%;
+      border: 2px solid #e5e7eb;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      background: white;
+      transition: border-color 0.3s ease;
+    }
+    .select-field:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    
+    .textarea-field {
+      width: 100%;
+      border: 2px solid #e5e7eb;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      background: white;
+      min-height: 100px;
+    }
+    .textarea-field:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    
+    .emergency-input {
+      border-color: #dc2626 !important;
+    }
+    .emergency-input:focus {
+      border-color: #dc2626 !important;
+    }
+    
+    .nfc-input-group {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+    .nfc-input-group input {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .spinner {
+      border: 4px solid #f3f4f6;
+      border-top: 4px solid #3b82f6;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .toast {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      color: white;
+      max-width: 20rem;
+      z-index: 50;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .toast.show {
+      transform: translateX(0);
+    }
+    .toast.success { background: #059669; }
+    .toast.error { background: #dc2626; }
+    .toast.warning { background: #d97706; }
+    .toast.info { background: #3b82f6; }
+    
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="bg-white min-h-screen">
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-col items-center space-y-4">
+      <div class="spinner"></div>
+      <p class="text-gray-700 font-medium text-lg">Processing your request...</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <div class="flex items-center space-x-3">
+      <div id="toast-icon" class="text-xl"></div>
+      <div>
+        <div id="toast-title" class="font-semibold"></div>
+        <div id="toast-message" class="text-sm opacity-90"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Access Portal -->
+  <div id="access-portal" class="min-h-screen bg-gradient-to-br from-white to-slate-50 flex items-center justify-center p-4 fade-section active">
+    <div class="w-full max-w-4xl">
+      <!-- Header -->
+      <div class="text-center mb-12 fade-in">
+        <div class="mb-6">
+          <div class="w-24 h-24 bg-gradient-hero rounded-2xl mx-auto flex items-center justify-center shadow-glow mb-6">
+            <span class="text-4xl text-white">🏥</span>
+          </div>
+        </div>
+        <h1 class="text-5xl font-bold text-gray-800 mb-4">
+          CarePass Portal
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+          Your secure gateway to digital health records with NFC technology
+        </p>
+        <div class="flex items-center justify-center space-x-2 text-sm text-gray-500 mt-6">
+          <span>🔒</span>
+          <span>End-to-End Encrypted</span>
+          <span>•</span>
+          <span>HIPAA Compliant</span>
+        </div>
+      </div>
+
+      <!-- Access Options -->
+      <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <!-- Patient Access -->
+        <div class="medical-card hover:shadow-glow transition-all duration-300 cursor-pointer group" 
+             onclick="showPatientAccess()">
+          <div class="text-center pb-4 p-6">
+            <div class="w-16 h-16 bg-gradient-medical rounded-xl mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-2xl text-white">👤</span>
+            </div>
+            <h2 class="text-2xl text-gray-800 font-bold">Patient Access</h2>
+            <p class="text-gray-600 mt-2">
+              Manage your personal health records
+            </p>
+          </div>
+          <div class="px-6 pb-6 space-y-3">
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">📝</span>
+              <span>Create CarePass</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">🔄</span>
+              <span>Update Medical Records</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">📋</span>
+              <span>Access Patient Records</span>
+            </div>
+            <button class="btn-medical w-full text-white rounded-xl transition-all mt-6">
+              Enter Patient Portal
+            </button>
+          </div>
+        </div>
+
+        <!-- Doctor Access -->
+        <div class="medical-card hover:shadow-glow transition-all duration-300 cursor-pointer group"
+             onclick="showDoctorAccess()">
+          <div class="text-center pb-4 p-6">
+            <div class="w-16 h-16 bg-gradient-care rounded-xl mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-2xl text-white">🧑‍⚕️</span>
+            </div>
+            <h2 class="text-2xl text-gray-800 font-bold">Doctor Access</h2>
+            <p class="text-gray-600 mt-2">
+              Healthcare provider portal
+            </p>
+          </div>
+          <div class="px-6 pb-6 space-y-3">
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">🔍</span>
+              <span>Access Patient Records</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">✏️</span>
+              <span>Update Patient Records</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">🩺</span>
+              <span>Medical Consultation</span>
+            </div>
+            <button class="btn-care w-full text-white rounded-xl transition-all mt-6">
+              Enter Doctor Portal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center mt-16 text-gray-500">
+        <p class="text-sm">
+          Protected by advanced encryption and HIPAA compliance standards
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patient Access Menu -->
+  <div id="patient-access" class="hidden min-h-screen bg-gradient-to-br from-white to-blue-50 flex items-center justify-center p-4 fade-section">
+    <div class="w-full max-w-4xl">
+      <!-- Header -->
+      <div class="text-center mb-12 fade-in">
+        <button onclick="showAccessPortal()" 
+                class="mb-8 text-medical-blue hover:text-medical-blue-dark transition-colors">
+          ← Back to Portal
+        </button>
+        
+        <div class="mb-6">
+          <div class="w-20 h-20 bg-gradient-medical rounded-2xl mx-auto flex items-center justify-center shadow-medical mb-6">
+            <span class="text-3xl text-white">👤</span>
+          </div>
+        </div>
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">
+          Patient Portal
+        </h1>
+        <p class="text-lg text-gray-600">
+          Manage your personal health information securely
+        </p>
+      </div>
+
+      <!-- Patient Options -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Create CarePass -->
+        <div class="medical-card hover:shadow-medical transition-all duration-300 cursor-pointer group"
+             onclick="showCreateCarePass()">
+          <div class="text-center p-6">
+            <div class="w-14 h-14 bg-gradient-health rounded-xl mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-xl text-white">📝</span>
+            </div>
+            <h3 class="text-lg text-gray-800 font-bold">Create CarePass</h3>
+            <p class="text-sm text-gray-600 mt-2">
+              Join the secure healthcare network
+            </p>
+          </div>
+          <div class="px-6 pb-6">
+            <ul class="space-y-2 text-sm text-gray-600 mb-4">
+              <li>• Secure digital identity</li>
+              <li>• NFC-enabled access</li>
+              <li>• HIPAA compliant</li>
+            </ul>
+            <button class="btn-health w-full text-white rounded-xl text-sm">
+              Get Started
+            </button>
+          </div>
+        </div>
+
+        <!-- Update Medical Records -->
+        <div class="medical-card hover:shadow-medical transition-all duration-300 cursor-pointer group"
+             onclick="showUpdateRecords(false)">
+          <div class="text-center p-6">
+            <div class="w-14 h-14 bg-gradient-medical rounded-xl mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-xl text-white">🔄</span>
+            </div>
+            <h3 class="text-lg text-gray-800 font-bold">Update Records</h3>
+            <p class="text-sm text-gray-600 mt-2">
+              Comprehensive health information management
+            </p>
+          </div>
+          <div class="px-6 pb-6">
+            <ul class="space-y-2 text-sm text-gray-600 mb-4">
+              <li>• Personal information</li>
+              <li>• Medical history</li>
+              <li>• Emergency contacts</li>
+            </ul>
+            <button class="btn-medical w-full text-white rounded-xl text-sm">
+              Update Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Access Patient Records -->
+        <div class="medical-card hover:shadow-medical transition-all duration-300 cursor-pointer group"
+             onclick="showAccessRecords(false)">
+          <div class="text-center p-6">
+            <div class="w-14 h-14 bg-gradient-care rounded-xl mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-xl text-white">📋</span>
+            </div>
+            <h3 class="text-lg text-gray-800 font-bold">View Records</h3>
+            <p class="text-sm text-gray-600 mt-2">
+              Access your personal medical data
+            </p>
+          </div>
+          <div class="px-6 pb-6">
+            <ul class="space-y-2 text-sm text-gray-600 mb-4">
+              <li>• Complete medical history</li>
+              <li>• Vital signs tracking</li>
+              <li>• Secure access</li>
+            </ul>
+            <button class="btn-care w-full text-white rounded-xl text-sm">
+              View Records
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Notice -->
+      <div class="mt-12 text-center">
+        <div class="bg-white/50 backdrop-blur-sm border border-gray-200 rounded-xl p-6 max-w-2xl mx-auto">
+          <div class="flex items-center justify-center space-x-2 text-gray-600">
+            <span>🔒</span>
+            <span class="font-medium">All patient data is encrypted end-to-end and HIPAA compliant</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Doctor Access Menu -->
+  <div id="doctor-access" class="hidden min-h-screen bg-gradient-to-br from-white to-purple-50 flex items-center justify-center p-4 fade-section">
+    <div class="w-full max-w-3xl">
+      <!-- Header -->
+      <div class="text-center mb-12 fade-in">
+        <button onclick="showAccessPortal()" 
+                class="mb-8 text-doctor-purple hover:text-doctor-purple-dark transition-colors">
+          ← Back to Portal
+        </button>
+        
+        <div class="mb-6">
+          <div class="w-20 h-20 bg-gradient-care rounded-2xl mx-auto flex items-center justify-center shadow-care mb-6">
+            <span class="text-3xl text-white">🧑‍⚕️</span>
+          </div>
+        </div>
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">
+          Healthcare Provider Portal
+        </h1>
+        <p class="text-lg text-gray-600">
+          Secure patient record access and management
+        </p>
+      </div>
+
+      <!-- Doctor Options -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Access Patient Records -->
+        <div class="medical-card hover:shadow-care transition-all duration-300 cursor-pointer group"
+             onclick="showAccessRecords(true)">
+          <div class="text-center p-6">
+            <div class="w-16 h-16 bg-gradient-care rounded-xl mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-2xl text-white">🔍</span>
+            </div>
+            <h3 class="text-xl text-gray-800 font-bold">Access Patient Records</h3>
+            <p class="text-gray-600 mt-2">
+              View comprehensive patient medical information
+            </p>
+          </div>
+          <div class="px-6 pb-6 space-y-3">
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">📋</span>
+              <span>Complete medical history</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">🩺</span>
+              <span>Vital signs and measurements</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">🚨</span>
+              <span>Critical medical information</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">📞</span>
+              <span>Contact and insurance details</span>
+            </div>
+            <button class="btn-care w-full text-white rounded-xl mt-6">
+              Access Records
+            </button>
+          </div>
+        </div>
+
+        <!-- Update Patient Records -->
+        <div class="medical-card hover:shadow-medical transition-all duration-300 cursor-pointer group"
+             onclick="showUpdateRecords(true)">
+          <div class="text-center p-6">
+            <div class="w-16 h-16 bg-gradient-medical rounded-xl mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <span class="text-2xl text-white">✏️</span>
+            </div>
+            <h3 class="text-xl text-gray-800 font-bold">Update Patient Records</h3>
+            <p class="text-gray-600 mt-2">
+              Modify and update patient medical information
+            </p>
+          </div>
+          <div class="px-6 pb-6 space-y-3">
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">📝</span>
+              <span>Update medical history</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">💊</span>
+              <span>Manage medications</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">🔄</span>
+              <span>Update vital signs</span>
+            </div>
+            <div class="flex items-center space-x-3 text-gray-700">
+              <span class="text-lg">📊</span>
+              <span>Treatment plans</span>
+            </div>
+            <button class="btn-medical w-full text-white rounded-xl mt-6">
+              Update Records
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Notice -->
+      <div class="mt-12">
+        <div class="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-xl p-6">
+          <div class="flex items-center space-x-3 text-purple-800">
+            <span class="text-2xl">⚠️</span>
+            <div>
+              <h3 class="font-semibold">Healthcare Provider Notice</h3>
+              <p class="text-sm text-purple-700 mt-1">
+                All patient information accessed through this portal is protected under HIPAA regulations. 
+                Healthcare provider authentication is required for all actions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create CarePass Section -->
+  <div id="create-carepass" class="hidden min-h-screen bg-gradient-to-br from-white to-green-50 flex items-center justify-center p-4 fade-section">
+    <div class="w-full max-w-md">
+      <div class="medical-card">
+        <div class="p-6 border-b border-gray-100">
+          <button onclick="showPatientAccess()" 
+                  class="mb-4 text-health-green hover:text-health-green-dark flex items-center space-x-2 transition-colors">
+            <span>←</span><span>Back to Menu</span>
+          </button>
+          <div class="text-center">
+            <div class="w-16 h-16 bg-gradient-health rounded-xl mx-auto flex items-center justify-center mb-4">
+              <span class="text-2xl text-white">🔐</span>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800">Create Your CarePass</h2>
+            <p class="text-gray-600 mt-2">Join the secure healthcare network</p>
+          </div>
+        </div>
+        
+        <div class="p-6">
+          <form id="createForm" class="space-y-6">
+            <div>
+              <label class="block font-semibold mb-2 text-gray-700">Role:</label>
+              <select name="role" required class="select-field">
+                <option value="">Select your role</option>
+                <option value="patient">👤 Patient</option>
+                <option value="doctor">🧑‍⚕️ Healthcare Provider</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block font-semibold mb-2 text-gray-700">Full Name:</label>
+              <input name="name" type="text" required placeholder="Enter your full name" class="input-field" />
+            </div>
+            
+            <div>
+              <label class="block font-semibold mb-2 text-gray-700">CarePass ID (NFC Security):</label>
+              <div class="nfc-input-group">
+                <input id="carePassIdInput" name="carePassId" type="password" required 
+                       placeholder="Tap NFC card or enter secure ID" class="input-field" />
+                <button type="button" onclick="scanNFC('carePassIdInput')" class="btn-nfc text-white rounded-xl transition-all">
+                  📡
+                </button>
+              </div>
+              <p class="text-sm text-gray-500 mt-2">🔒 Your secure healthcare identifier</p>
+            </div>
+            
+            <button type="submit" class="btn-health w-full text-white px-6 py-4 rounded-xl text-lg font-semibold transition-all">
+              Create Secure CarePass
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Update Records Section -->
+  <div id="update-records" class="hidden min-h-screen p-4 fade-section bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="medical-card">
+        <div class="p-6 border-b border-gray-100">
+          <button id="updateBackBtn" onclick="showPatientAccess()" 
+                  class="text-blue-600 hover:text-blue-700 flex items-center space-x-2 mb-4 transition-colors">
+            <span>←</span><span>Back to Menu</span>
+          </button>
+          <h2 id="updateTitle" class="text-3xl font-bold text-center text-gray-800">📝 Update Medical Records</h2>
+          <p id="updateSubtitle" class="text-center text-gray-600 mt-2">Comprehensive Health Information Management</p>
+        </div>
+        
+        <div class="p-6">
+          <form id="updateForm" class="space-y-8">
+            <!-- NFC Scanner -->
+            <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+              <label class="block font-semibold mb-3 text-gray-800">🔐 <span id="nfcLabel">CarePass Authentication:</span></label>
+              <div class="nfc-input-group">
+                <input id="carePassIdInputUpd" name="carePassId" type="password" required 
+                       placeholder="Tap NFC card or enter your CarePass ID" class="input-field" />
+                <button type="button" onclick="scanNFC('carePassIdInputUpd')" class="btn-nfc text-white rounded-xl transition-all">
+                  📡
+                </button>
+              </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="space-y-6">
+              <h3 class="text-xl font-bold text-gray-800 border-b border-gray-200 pb-2">👤 Personal Information</h3>
+              
+              <div>
+                <label class="block font-semibold mb-2 text-gray-700">Full Legal Name:</label>
+                <input name="fullName" type="text" placeholder="Full Legal Name" class="input-field" />
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block font-semibold mb-2 text-gray-700">Date of Birth:</label>
+                  <input name="dob" type="date" class="input-field" />
+                </div>
+                <div>
+                  <label class="block font-semibold mb-2 text-gray-700">Gender:</label>
+                  <select name="gender" class="select-field">
+                    <option value="">Select Gender</option>
+                    <option value="Male ♂">Male ♂</option>
+                    <option value="Female ♀">Female ♀</option>
+                    <option value="Other ⚧">Other ⚧</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold mb-2 text-gray-700">Blood Group:</label>
+                <select name="bloodGroup" class="select-field">
+                  <option value="">Select Blood Group</option>
+                  <option value="A+">A+ (A Positive)</option>
+                  <option value="A-">A- (A Negative)</option>
+                  <option value="B+">B+ (B Positive)</option>
+                  <option value="B-">B- (B Negative)</option>
+                  <option value="O+">O+ (O Positive)</option>
+                  <option value="O-">O- (O Negative)</option>
+                  <option value="AB+">AB+ (AB Positive)</option>
+                  <option value="AB-">AB- (AB Negative)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Vital Signs -->
+            <div class="space-y-6">
+              <h3 class="text-xl font-bold text-gray-800 border-b border-gray-200 pb-2">🩺 Vital Signs & Measurements</h3>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block font-semibold mb-2 text-gray-700">Height (cm):</label>
+                  <input id="heightInput" name="height" type="number" placeholder="Height in centimeters" class="input-field" />
+                </div>
+                <div>
+                  <label class="block font-semibold mb-2 text-gray-700">Weight (kg):</label>
+                  <input id="weightInput" name="weight" type="number" placeholder="Weight in kilograms" class="input-field" />
+                </div>
+              </div>
+              <div id="bmiResult" class="text-lg font-semibold text-green-600 bg-green-50 p-3 rounded-lg hidden"></div>
+
+              <div>
+                <label class="block font-semibold mb-2 text-gray-700">Blood Pressure (e.g., 120/80):</label>
+                <input id="bpInput" name="bp" type="text" placeholder="Systolic/Diastolic (e.g., 120/80)" class="input-field" />
+                <div id="bpWarning" class="hidden bg-red-50 border border-red-300 text-red-600 p-3 rounded-lg mt-3">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xl">⚠️</span>
+                    <span class="font-semibold">Abnormal blood pressure detected! Please consult your healthcare provider.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Critical Medical Information -->
+            <div class="emergency-section p-6">
+              <h3 class="text-xl font-bold text-red-600 mb-4 flex items-center space-x-2">
+                <span>🚨</span><span>Critical Medical Information</span>
+              </h3>
+              
+              <div class="space-y-6">
+                <div>
+                  <label class="block font-bold mb-3 text-red-600">Known Allergies:</label>
+                  <div id="allergiesList" class="space-y-3">
+                    <input name="allergies[]" type="text" placeholder="e.g., Penicillin, Shellfish, Latex" 
+                           class="input-field emergency-input" />
+                  </div>
+                  <button type="button" onclick="addAllergy()" class="mt-3 text-red-600 hover:text-red-700 font-semibold transition-colors">
+                    + Add Another Allergy
+                  </button>
+                </div>
+
+                <div>
+                  <label class="block font-bold mb-3 text-red-600">Current Medications:</label>
+                  <div id="medicationsList" class="space-y-3">
+                    <input name="medications[]" type="text" placeholder="e.g., Metformin 500mg twice daily" 
+                           class="input-field emergency-input" />
+                  </div>
+                  <button type="button" onclick="addMedication()" class="mt-3 text-red-600 hover:text-red-700 font-semibold transition-colors">
+                    + Add Another Medication
+                  </button>
+                </div>
+
+                <div>
+                  <label class="block font-bold mb-2 text-red-600">Emergency Contact:</label>
+                  <input name="emergencyContact" type="text" placeholder="Name & Phone Number" 
+                         class="input-field emergency-input" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Medical History -->
+            <div class="space-y-6">
+              <h3 class="text-xl font-bold text-gray-800 border-b border-gray-200 pb-2">📋 Medical History</h3>
+              
+              <div>
+                <label class="block font-semibold mb-2 text-gray-700">Medical History & Chronic Conditions:</label>
+                <textarea name="medicalHistory" rows="4" 
+                          placeholder="List chronic diseases, ongoing conditions, genetic predispositions..." 
+                          class="textarea-field"></textarea>
+              </div>
+
+              <div>
+                <label class="block font-semibold mb-2 text-gray-700">Treatment History:</label>
+                <textarea name="treatmentHistory" rows="4" 
+                          placeholder="Previous treatments, therapies, rehabilitation..." 
+                          class="textarea-field"></textarea>
+              </div>
+
+              <div>
+                <label class="block font-semibold mb-2 text-gray-700">Surgical History:</label>
+                <textarea name="surgeryHistory" rows="4" 
+                          placeholder="Previous surgeries, procedures, implants, dates..." 
+                          class="textarea-field"></textarea>
+              </div>
+            </div>
+
+            <!-- Contact & Insurance -->
+            <div class="space-y-6">
+              <h3 class="text-xl font-bold text-gray-800 border-b border-gray-200 pb-2">📞 Contact & Insurance Information</h3>
+              
+              <div>
+                <label class="block font-semibold mb-2 text-gray-700">Insurance Provider:</label>
+                <input name="insuranceProvider" type="text" placeholder="Insurance Company Name & Policy Number" class="input-field" />
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block font-semibold mb-2 text-gray-700">Phone Number:</label>
+                  <input name="phone" type="tel" placeholder="Primary Phone Number" class="input-field" />
+                </div>
+                <div>
+                  <label class="block font-semibold mb-2 text-gray-700">Email Address:</label>
+                  <input name="email" type="email" placeholder="Email Address" class="input-field" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col md:flex-row space-y-3 md:space-y-0 md:space-x-4 pt-6">
+              <button type="button" onclick="saveDraft()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-xl font-semibold transition-all">
+                💾 Save Draft Locally
+              </button>
+              <button type="submit" class="flex-1 btn-health text-white px-6 py-3 rounded-xl font-semibold transition-all">
+                ✅ Update CarePass Record
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Access Records Section -->
+  <div id="access-records" class="hidden min-h-screen bg-gradient-to-br from-white to-purple-50 p-4 fade-section">
+    <div class="max-w-6xl mx-auto">
+      <div class="medical-card">
+        <div class="p-6 border-b border-gray-100">
+          <button id="accessBackBtn" onclick="showPatientAccess()" 
+                  class="mb-4 text-doctor-purple hover:text-doctor-purple-dark transition-colors">
+            ← Back to Menu
+          </button>
+          <div class="text-center">
+            <h2 id="accessTitle" class="text-3xl text-gray-800 font-bold">Patient Record Access</h2>
+            <p id="accessSubtitle" class="text-gray-600 mt-2">
+              View your personal medical information
+            </p>
+          </div>
+        </div>
+        
+        <div class="p-6">
+          <div id="accessForm" class="space-y-6 mb-8">
+            <div class="bg-doctor-purple-light p-6 rounded-xl border border-purple-200">
+              <label class="text-gray-800 font-semibold mb-3 block">
+                🔐 <span id="accessNfcLabel">CarePass ID:</span>
+              </label>
+              <div class="nfc-input-group">
+                <input id="carePassIdInputAcc" type="password" required 
+                       placeholder="Tap NFC card or enter your CarePass ID" class="input-field" />
+                <button type="button" onclick="scanNFC('carePassIdInputAcc')" class="btn-nfc text-white rounded-xl transition-all">
+                  📡
+                </button>
+              </div>
+              <p id="accessHelp" class="text-sm text-gray-600 mt-2">
+                🔒 Secure access to your medical records
+              </p>
+            </div>
+            
+            <button onclick="accessPatientRecord()" 
+                    class="btn-care w-full text-white px-6 py-4 rounded-xl text-lg font-semibold transition-all">
+              🔍 Access Patient Record
+            </button>
+          </div>
+
+          <!-- Patient Record Display -->
+          <div id="patientRecord" class="hidden space-y-6">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-medical-blue to-doctor-purple text-white p-6 rounded-xl text-center">
+              <h3 class="text-2xl font-bold mb-2">📋 Patient Medical Record</h3>
+              <p class="opacity-90">Confidential Healthcare Information</p>
+              <div class="bg-white bg-opacity-20 p-3 rounded-lg mt-4">
+                <p class="text-sm">⚠️ This information is protected under HIPAA regulations</p>
+              </div>
+            </div>
+
+            <!-- Patient Identity -->
+            <div class="medical-card border-l-4 border-blue-500">
+              <div class="p-6">
+                <h4 class="text-xl font-bold text-blue-600 mb-4 flex items-center">
+                  <span class="text-2xl mr-2">👤</span> Patient Identity
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">Full Name</label>
+                    <p class="text-lg font-medium" id="recordName">John Doe</p>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">Date of Birth</label>
+                    <p class="text-lg font-medium" id="recordDob">1985-03-15</p>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">Gender</label>
+                    <p class="text-lg font-medium" id="recordGender">Male ♂</p>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">Blood Group</label>
+                    <p class="text-lg font-bold text-red-600" id="recordBloodGroup">O+</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Critical Information -->
+            <div class="emergency-section border-l-4 border-red-500">
+              <div class="p-6">
+                <h4 class="text-xl font-bold text-red-600 mb-4 flex items-center">
+                  <span class="text-2xl mr-2">🚨</span> Critical Medical Information
+                </h4>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-bold text-red-600 mb-2">Known Allergies</label>
+                    <div class="bg-white border border-red-300 rounded-lg p-4">
+                      <p class="font-medium" id="recordAllergies">Penicillin, Shellfish</p>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-bold text-red-600 mb-2">Current Medications</label>
+                    <div class="bg-white border border-red-300 rounded-lg p-4">
+                      <p class="font-medium" id="recordMedications">Lisinopril 10mg daily, Metformin 500mg twice daily</p>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-bold text-red-600 mb-2">Emergency Contact</label>
+                    <div class="bg-white border border-red-300 rounded-lg p-4 flex items-center">
+                      <span class="text-xl mr-3">📞</span>
+                      <p class="font-medium" id="recordEmergencyContact">Jane Doe - (555) 123-4567</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vital Signs -->
+            <div class="medical-card border-l-4 border-green-500">
+              <div class="p-6">
+                <h4 class="text-xl font-bold text-green-600 mb-4 flex items-center">
+                  <span class="text-2xl mr-2">🩺</span> Vital Signs & Measurements
+                </h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                  <div class="text-center p-4 bg-green-50 rounded-lg">
+                    <label class="text-sm font-semibold text-gray-600 mb-1 block">Height</label>
+                    <p class="text-2xl font-bold text-green-600" id="recordHeight">175 cm</p>
+                  </div>
+                  <div class="text-center p-4 bg-green-50 rounded-lg">
+                    <label class="text-sm font-semibold text-gray-600 mb-1 block">Weight</label>
+                    <p class="text-2xl font-bold text-green-600" id="recordWeight">75 kg</p>
+                  </div>
+                  <div class="text-center p-4 bg-green-50 rounded-lg">
+                    <label class="text-sm font-semibold text-gray-600 mb-1 block">BMI</label>
+                    <p class="text-2xl font-bold text-green-600" id="recordBmi">24.5</p>
+                  </div>
+                  <div class="text-center p-4 bg-green-50 rounded-lg">
+                    <label class="text-sm font-semibold text-gray-600 mb-1 block">Blood Pressure</label>
+                    <p class="text-2xl font-bold text-green-600" id="recordBp">120/80</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Medical History -->
+            <div class="medical-card border-l-4 border-purple-500">
+              <div class="p-6">
+                <h4 class="text-xl font-bold text-purple-600 mb-4 flex items-center">
+                  <span class="text-2xl mr-2">📋</span> Medical History
+                </h4>
+                <div class="space-y-6">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-2">Medical History</label>
+                    <div class="bg-gray-50 border rounded-lg p-4">
+                      <p class="text-gray-800" id="recordMedicalHistory">Type 2 Diabetes diagnosed 2015, Hypertension since 2018</p>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-2">Treatment History</label>
+                    <div class="bg-gray-50 border rounded-lg p-4">
+                      <p class="text-gray-800" id="recordTreatmentHistory">Regular endocrinology consultations, dietary management</p>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-2">Surgical History</label>
+                    <div class="bg-gray-50 border rounded-lg p-4">
+                      <p class="text-gray-800" id="recordSurgeryHistory">Appendectomy 2010, No complications</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact & Insurance -->
+            <div class="medical-card">
+              <div class="p-6">
+                <h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                  <span class="text-2xl mr-2">📞</span> Contact & Insurance
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">Phone</label>
+                    <p class="text-lg font-medium" id="recordPhone">(555) 987-6543</p>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">Email</label>
+                    <p class="text-lg font-medium" id="recordEmail">john.doe@email.com</p>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">Insurance Provider</label>
+                    <p class="text-lg font-medium" id="recordInsurance">Blue Cross Blue Shield - Policy #ABC123456</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center pt-6">
+              <button onclick="resetAccessForm()" 
+                      class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-xl font-semibold transition-all">
+                Access Another Record
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Global state
+    let currentView = 'access-portal';
+    let isDoctor = false;
+
+    // Navigation functions
+    function showAccessPortal() {
+      hideAllSections();
+      showSection('access-portal');
+      currentView = 'access-portal';
+    }
+
+    function showPatientAccess() {
+      hideAllSections();
+      showSection('patient-access');
+      currentView = 'patient-access';
+      isDoctor = false;
+    }
+
+    function showDoctorAccess() {
+      hideAllSections();
+      showSection('doctor-access');
+      currentView = 'doctor-access';
+      isDoctor = true;
+    }
+
+    function showCreateCarePass() {
+      hideAllSections();
+      showSection('create-carepass');
+      currentView = 'create-carepass';
+    }
+
+    function showUpdateRecords(doctorMode = false) {
+      hideAllSections();
+      showSection('update-records');
+      currentView = 'update-records';
+      
+      // Update UI for doctor mode
+      const updateTitle = document.getElementById('updateTitle');
+      const updateSubtitle = document.getElementById('updateSubtitle');
+      const updateBackBtn = document.getElementById('updateBackBtn');
+      const nfcLabel = document.getElementById('nfcLabel');
+      const carePassInput = document.getElementById('carePassIdInputUpd');
+
+      if (doctorMode) {
+        updateTitle.textContent = '🩺 Update Patient Records';
+        updateSubtitle.textContent = 'Healthcare Provider Record Management';
+        updateBackBtn.onclick = showDoctorAccess;
+        nfcLabel.textContent = 'Patient CarePass Authentication:';
+        carePassInput.placeholder = "Scan patient's NFC card or enter CarePass ID";
+      } else {
+        updateTitle.textContent = '📝 Update Medical Records';
+        updateSubtitle.textContent = 'Comprehensive Health Information Management';
+        updateBackBtn.onclick = showPatientAccess;
+        nfcLabel.textContent = 'CarePass Authentication:';
+        carePassInput.placeholder = "Tap NFC card or enter your CarePass ID";
+      }
+    }
+
+    function showAccessRecords(doctorMode = false) {
+      hideAllSections();
+      showSection('access-records');
+      currentView = 'access-records';
+      
+      // Update UI for doctor mode
+      const accessTitle = document.getElementById('accessTitle');
+      const accessSubtitle = document.getElementById('accessSubtitle');
+      const accessBackBtn = document.getElementById('accessBackBtn');
+      const accessNfcLabel = document.getElementById('accessNfcLabel');
+      const accessHelp = document.getElementById('accessHelp');
+      const carePassInput = document.getElementById('carePassIdInputAcc');
+
+      if (doctorMode) {
+        accessTitle.textContent = 'Healthcare Provider Access';
+        accessSubtitle.textContent = 'Secure Patient Record Access Portal';
+        accessBackBtn.onclick = showDoctorAccess;
+        accessNfcLabel.textContent = 'Patient CarePass ID:';
+        accessHelp.textContent = '🔒 Healthcare provider authentication required';
+        carePassInput.placeholder = "Scan patient's NFC card or enter CarePass ID";
+      } else {
+        accessTitle.textContent = 'Patient Record Access';
+        accessSubtitle.textContent = 'View your personal medical information';
+        accessBackBtn.onclick = showPatientAccess;
+        accessNfcLabel.textContent = 'CarePass ID:';
+        accessHelp.textContent = '🔒 Secure access to your medical records';
+        carePassInput.placeholder = "Tap NFC card or enter your CarePass ID";
+      }
+    }
+
+    function hideAllSections() {
+      const sections = [
+        'access-portal', 'patient-access', 'doctor-access',
+        'create-carepass', 'update-records', 'access-records'
+      ];
+      sections.forEach(id => {
+        const element = document.getElementById(id);
+        element.classList.add('hidden');
+        element.classList.remove('active');
+      });
+    }
+
+    function showSection(id) {
+      const element = document.getElementById(id);
+      element.classList.remove('hidden');
+      setTimeout(() => {
+        element.classList.add('active');
+      }, 10);
+    }
+
+    // NFC functionality
+    async function scanNFC(targetInputId) {
+      if ("NDEFReader" in window) {
+        try {
+          const ndef = new NDEFReader();
+          await ndef.scan();
+          
+          showToast("NFC Ready", "Hold your NFC card near the device...", "info");
+          
+          ndef.onreading = (event) => {
+            const decoder = new TextDecoder();
+            let nfcId = "";
+            
+            for (const record of event.message.records) {
+              nfcId += decoder.decode(record.data);
+            }
+            
+            const finalId = nfcId || `CP-${Math.floor(100000 + Math.random() * 900000)}`;
+            document.getElementById(targetInputId).value = finalId;
+            showToast("NFC Success", "CarePass ID read successfully!", "success");
+          };
+
+          ndef.onerror = () => {
+            showToast("NFC Error", "Failed to read NFC card. Please try again.", "error");
+          };
+
+        } catch (error) {
+          console.error("NFC Error:", error);
+          showToast("NFC Error", `NFC scan failed: ${error.message}`, "error");
+        }
+      } else {
+        // Fallback for devices without NFC
+        const fallbackId = `CP-${Math.floor(100000 + Math.random() * 900000)}`;
+        document.getElementById(targetInputId).value = fallbackId;
+        showToast("NFC Not Supported", "Generated secure ID instead", "warning");
+      }
+    }
+
+    // Form handling
+    document.getElementById('createForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showLoading();
+      
+      setTimeout(() => {
+        hideLoading();
+        showToast("Registration Success", "Your CarePass has been created successfully!", "success");
+        setTimeout(() => showPatientAccess(), 2000);
+      }, 1500);
+    });
+
+    document.getElementById('updateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showLoading();
+      
+      setTimeout(() => {
+        hideLoading();
+        showToast("Update Success", "Medical record has been updated successfully!", "success");
+        setTimeout(() => {
+          if (isDoctor) {
+            showDoctorAccess();
+          } else {
+            showPatientAccess();
+          }
+        }, 2000);
+      }, 1500);
+    });
+
+    // Access patient record
+    function accessPatientRecord() {
+      const carePassId = document.getElementById('carePassIdInputAcc').value;
+      if (!carePassId) {
+        showToast("Validation Error", "Please enter the CarePass ID", "error");
+        return;
+      }
+
+      showLoading();
+      
+      setTimeout(() => {
+        hideLoading();
+        document.getElementById('accessForm').classList.add('hidden');
+        document.getElementById('patientRecord').classList.remove('hidden');
+        showToast("Access Granted", "Patient record retrieved successfully", "success");
+      }, 1500);
+    }
+
+    function resetAccessForm() {
+      document.getElementById('accessForm').classList.remove('hidden');
+      document.getElementById('patientRecord').classList.add('hidden');
+      document.getElementById('carePassIdInputAcc').value = '';
+    }
+
+    // Dynamic field management
+    function addAllergy() {
+      const container = document.getElementById('allergiesList');
+      const input = document.createElement('input');
+      input.name = 'allergies[]';
+      input.type = 'text';
+      input.placeholder = 'e.g., Dust, Pollen, Medication name';
+      input.className = 'input-field emergency-input';
+      container.appendChild(input);
+    }
+
+    function addMedication() {
+      const container = document.getElementById('medicationsList');
+      const input = document.createElement('input');
+      input.name = 'medications[]';
+      input.type = 'text';
+      input.placeholder = 'e.g., Aspirin 81mg daily, Insulin 10 units before meals';
+      input.className = 'input-field emergency-input';
+      container.appendChild(input);
+    }
+
+    // BMI Calculation
+    function calculateBMI() {
+      const height = parseFloat(document.getElementById('heightInput').value);
+      const weight = parseFloat(document.getElementById('weightInput').value);
+      const bmiResult = document.getElementById('bmiResult');
+
+      if (height && weight && height > 0 && weight > 0) {
+        const bmi = (weight / ((height / 100) ** 2)).toFixed(1);
+        let category = "";
+        let colorClass = "";
+
+        if (bmi < 18.5) {
+          category = "Underweight";
+          colorClass = "text-blue-600 bg-blue-50";
+        } else if (bmi < 25) {
+          category = "Normal Weight";
+          colorClass = "text-green-600 bg-green-50";
+        } else if (bmi < 30) {
+          category = "Overweight";
+          colorClass = "text-yellow-600 bg-yellow-50";
+        } else {
+          category = "Obese";
+          colorClass = "text-red-600 bg-red-50";
+        }
+
+        bmiResult.textContent = `BMI: ${bmi} (${category})`;
+        bmiResult.className = `text-lg font-semibold p-3 rounded-lg ${colorClass}`;
+        bmiResult.classList.remove('hidden');
+      } else {
+        bmiResult.classList.add('hidden');
+      }
+    }
+
+    // Blood Pressure Warning
+    function checkBloodPressure() {
+      const bpValue = document.getElementById('bpInput').value.trim();
+      const bpWarning = document.getElementById('bpWarning');
+      
+      if (/^\d{2,3}\/\d{2,3}$/.test(bpValue)) {
+        const [systolic, diastolic] = bpValue.split('/').map(Number);
+        
+        if (systolic > 140 || diastolic > 90 || systolic < 90 || diastolic < 60) {
+          bpWarning.classList.remove('hidden');
+        } else {
+          bpWarning.classList.add('hidden');
+        }
+      } else {
+        bpWarning.classList.add('hidden');
+      }
+    }
+
+    // Event listeners
+    document.getElementById('heightInput').addEventListener('input', calculateBMI);
+    document.getElementById('weightInput').addEventListener('input', calculateBMI);
+    document.getElementById('bpInput').addEventListener('input', checkBloodPressure);
+
+    // Save draft functionality
+    function saveDraft() {
+      const form = document.getElementById('updateForm');
+      const formData = new FormData(form);
+      const data = {};
+      
+      for (let [key, value] of formData.entries()) {
+        if (data[key]) {
+          if (Array.isArray(data[key])) {
+            data[key].push(value);
+          } else {
+            data[key] = [data[key], value];
+          }
+        } else {
+          data[key] = value;
+        }
+      }
+      
+      localStorage.setItem('carepassDraft', JSON.stringify(data));
+      showToast("Draft Saved", "Your information has been saved locally", "success");
+    }
+
+    // Utility functions
+    function showLoading() {
+      document.getElementById('loadingOverlay').classList.remove('hidden');
+    }
+
+    function hideLoading() {
+      document.getElementById('loadingOverlay').classList.add('hidden');
+    }
+
+    function showToast(title, message, type) {
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMessage = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+
+      const icons = {
+        success: '✅',
+        error: '❌',
+        warning: '⚠️',
+        info: 'ℹ️'
+      };
+
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      toastIcon.textContent = icons[type] || 'ℹ️';
+      
+      toast.className = `toast ${type}`;
+      toast.classList.add('show');
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Load draft on page load
+    window.addEventListener('load', () => {
+      const draft = localStorage.getItem('carepassDraft');
+      if (draft) {
+        try {
+          const draftData = JSON.parse(draft);
+          Object.entries(draftData).forEach(([key, value]) => {
+            const elements = document.querySelectorAll(`[name='${key}']`);
+            if (elements.length) {
+              if (Array.isArray(value)) {
+                value.forEach((val, index) => {
+                  if (elements[index]) {
+                    elements[index].value = val;
+                  }
+                });
+              } else {
+                elements[0].value = value;
+              }
+            }
+          });
+          showToast("Draft Loaded", "Your saved information has been restored", "info");
+        } catch (error) {
+          console.error("Failed to load draft:", error);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
